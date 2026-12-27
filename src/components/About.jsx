@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Download, Code2, Award, Globe, ArrowUpRight } from "lucide-react";
 import "../styles/About.css";
-import profileImg from "../assets/profile.png";
+import profileImg from "../assets/pp.jpeg";
 
 function About() {
   const statsData = [
@@ -16,8 +16,8 @@ function About() {
       id: 2,
       icon: <Award size={20} />,
       count: "7",
-      title: "ACHIVEMENT",
-      subtitle: "Awards & achihvements earned",
+      title: "ACHIEVEMENT",
+      subtitle: "Awards & achievements earned",
     },
     {
       id: 3,
@@ -34,7 +34,7 @@ function About() {
       id="about"
       initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       <div className="about-glow"></div>
@@ -52,7 +52,7 @@ function About() {
           {/* Kiri: Bio & Text */}
           <div className="about-text-content">
             <span className="greeting-text">Hello, I'm</span>
-            <h1 className="name-title">Husain</h1>
+            <h3 className="name-title">Husain</h3>
             <p className="bio-description">
               I'm a frontend developer who enjoys building modern, responsive,
               and interactive websites. I focus on writing clean code while

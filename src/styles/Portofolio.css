@@ -1,12 +1,30 @@
 .portfolio-section {
   position: relative;
   min-height: 100vh;
-  padding: 10px;
+  padding: 90px 7% 60px;
   background-color: #0b0b14;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.portfolio-section .stat-card {
+  background: rgba(17, 17, 38, 0.6);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  padding: 16px 24px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-section .tech-badge {
+  background: rgba(139, 92, 246, 0.1);
+  color: #a78bfa;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
 .portfolio-container {
@@ -107,15 +125,6 @@
   margin-bottom: 20px;
 }
 
-.tech-badge {
-  background: rgba(139, 92, 246, 0.1);
-  color: #a78bfa;
-  font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid rgba(139, 92, 246, 0.2);
-}
-
 .project-links {
   display: flex;
   gap: 16px;
@@ -203,11 +212,9 @@
 }
 
 .tab-btn.active {
-  background: linear-gradient(
-    135deg,
-    rgba(139, 92, 246, 0.3),
-    rgba(99, 102, 241, 0.2)
-  );
+  background: linear-gradient(135deg,
+      rgba(139, 92, 246, 0.3),
+      rgba(99, 102, 241, 0.2));
   border: 1px solid rgba(139, 92, 246, 0.4);
   color: #ffffff;
   box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
@@ -296,6 +303,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -361,15 +369,6 @@
   margin-bottom: 28px;
 }
 
-.stat-card {
-  background: rgba(17, 17, 38, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  padding: 16px 24px;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-}
-
 .stat-num {
   font-size: 1.8rem;
   font-weight: 800;
@@ -382,14 +381,15 @@
 }
 
 /* Detail Actions */
+/* Detail Actions */
 .detail-actions {
   display: flex;
   gap: 16px;
   margin-bottom: 32px;
 }
 
-.btn-primary,
-.btn-secondary {
+.portfolio-section .btn-primary,
+.portfolio-section .btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -401,23 +401,23 @@
   transition: all 0.3s ease;
 }
 
-.btn-primary {
+.portfolio-section .btn-primary {
   background: #6366f1;
   color: #fff;
 }
 
-.btn-primary:hover {
+.portfolio-section .btn-primary:hover {
   background: #4f46e5;
   box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
 }
 
-.btn-secondary {
+.portfolio-section .btn-secondary {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 
-.btn-secondary:hover {
+.portfolio-section .btn-secondary:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -433,7 +433,7 @@
   gap: 10px;
 }
 
-.tech-pill {
+.portfolio-section .tech-pill {
   background: rgba(139, 92, 246, 0.15);
   border: 1px solid rgba(139, 92, 246, 0.3);
   color: #c084fc;

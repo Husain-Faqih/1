@@ -14,9 +14,7 @@ function Navbar() {
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       const navbarHeight = 70;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition =
-        elementPosition + window.pageYOffset - navbarHeight;
+      const offsetPosition = targetElement.offsetTop - navbarHeight;
 
       window.scrollTo({
         top: offsetPosition,
@@ -29,18 +27,25 @@ function Navbar() {
     setMenuOpen(false);
   };
 
-  // Kunci scroll body saat mobile menu terbuka
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
 
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  // Kunci scroll body saat mobile menu terbuka
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   // Listener scroll untuk background navbar & penentuan active section
   useEffect(() => {
@@ -57,16 +62,18 @@ function Navbar() {
       let currentSection = "home";
 
       sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-
-        if (
-          window.scrollY >= sectionTop - 150 &&
-          window.scrollY < sectionTop + sectionHeight - 150
-        ) {
-          currentSection = section.getAttribute("id");
+        if (window.scrollY >= section.offsetTop - 150) {
+          currentSection = section.id;
         }
       });
+
+      const isBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+
+      if (isBottom && sections.length > 0) {
+        currentSection = sections[sections.length - 1].id;
+      }
 
       setActiveSection(currentSection);
     };
@@ -91,7 +98,7 @@ function Navbar() {
         className="logo"
         onClick={(e) => handleScrollTo(e, "home")}
       >
-        <Code className="logo-icon" size={14} />
+        <Code className="logo-icon" size={28} />
         <span className="logo-text">Sain</span>
       </a>
 

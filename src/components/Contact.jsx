@@ -8,18 +8,48 @@ import {
 import "../styles/Contact.css";
 
 function Contact() {
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(
-      "Pesan terkirim! (Fitur form ini bisa dihubungkan ke EmailJS/Formspree)",
-    );
+    const form = e.currentTarget;
+
+    try {
+      const res = await fetch("https://formspree.io/f/xzegyqap", {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        console.log("Formspree:", res.status, data);
+        alert("Gagal kirim, coba lagi atau email langsung.");
+        return;
+      }
+
+      form.reset();
+      alert("Pesan terkirim!");
+    } catch (err) {
+      console.log("Error:", err);
+      alert("Gagal kirim, coba lagi atau email langsung.");
+    }
   };
+
+  const hour = new Date().getHours();
+  const waktu =
+    hour < 11 ? "pagi" : hour < 15 ? "siang" : hour < 18 ? "sore" : "malam";
+  const message = `Halo Kak Husain, selamat ${waktu}.
+Perkenalkan, saya [nama]. Saya ingin menanyakan/membutuhkan bantuan Kakak untuk pembuatan [jenis proyek].
+
+Email: [email]
+No. Telp: [nomor]
+
+Saya tunggu balasannya, ya. Terima kasih 🙏`;
 
   const socialLinks = [
     {
       name: "WhatsApp",
       icon: FaWhatsapp,
-      url: "https://wa.me/62882008208842",
+      url: `https://wa.me/62882008208842?text=${encodeURIComponent(message)}`,
       color: "#25D366",
     },
     {
@@ -37,7 +67,7 @@ function Contact() {
     {
       name: "Instagram",
       icon: FaInstagram,
-      url: "https://www.instagram.com/m.husain.f.4/",
+      url: "https://ig.me/m/m.husain.f.4",
       color: "#e4405f",
     },
   ];
@@ -81,6 +111,10 @@ function Contact() {
           {/* FIX 2: Menambahkan mapping socialLinks agar tombol medsos tampil di layar */}
           <div className="contact-socials">
             <p className="socials-label">Connect with me:</p>
+            <p className="socials-label">
+              For IG, X, and LinkedIn, automated message templates will be
+              available. Simply paste them into the chat.
+            </p>
             <div className="socials-grid">
               {socialLinks.map((item, index) => {
                 const IconComponent = item.icon;
@@ -93,6 +127,11 @@ function Contact() {
                     className="social-btn"
                     style={{ "--hover-color": item.color }}
                     aria-label={item.name}
+                    Onclick={() => {
+                      if (item.name !== "whastapp") {
+                        navigator.clipboard.writeText(message).catch(() => {});
+                      }
+                    }}
                   >
                     <IconComponent size={18} />
                     <span>{item.name}</span>
@@ -105,13 +144,23 @@ function Contact() {
 
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <input type="text" placeholder="Your Name" required />
+            <input type="text" name="name" placeholder="Your Name" required />
           </div>
           <div className="form-group">
-            <input type="email" placeholder="Your Email" required />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              required
+            />
           </div>
           <div className="form-group">
-            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <textarea
+              name="message"
+              rows="5"
+              placeholder="Your Message"
+              required
+            ></textarea>
           </div>
           <button type="submit" className="btn btn-primary btn-submit">
             Send Message <Send size={16} />

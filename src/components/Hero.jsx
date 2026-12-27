@@ -1,19 +1,24 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import { useRef } from "react";
 import heroSvg from "../assets/svg/Hero.svg";
 import "../styles/Hero.css";
 
 function Hero() {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 400], [1, 0]);
-  const scale = useTransform(scrollY, [0, 400], [1, 0.92]);
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["end end", "end start"],
+  });
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.8], [1, 0.92]);
   const blurValue = useTransform(
-    scrollY,
-    [0, 400],
+    scrollYProgress,
+    [0, 0.8],
     ["blur(0px)", "blur(12px)"],
   );
-  const y = useTransform(scrollY, [0, 400], [0, -50]);
+  const y = useTransform(scrollYProgress, [0, 0.8], [0, -50]);
 
   const techStack = ["HTML5", "CSS3", "JavaScript", "React"];
 
@@ -45,6 +50,7 @@ function Hero() {
 
   return (
     <motion.section
+      ref={heroRef}
       className="hero"
       id="home"
       style={{ opacity, scale, filter: blurValue, y }}
@@ -114,7 +120,7 @@ function Hero() {
             animate="visible"
             custom={0.6}
           >
-            <a href="#portfolio" className="btn btn-primary">
+            <a href="#portofolio" className="btn btn-primary">
               View My Work
               <ArrowRight size={18} />
             </a>

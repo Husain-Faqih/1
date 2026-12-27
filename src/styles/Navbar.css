@@ -9,8 +9,6 @@
   align-items: center;
   justify-content: space-between;
   background: rgba(7, 7, 17, 0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(167, 139, 250, 0.05);
   z-index: 1000;
 
@@ -29,14 +27,32 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.navbar.scrolled::before {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
 /* ========================================
    LOGO
 ======================================== */
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px; /* Jarak antara tulisan Sain dan logo */
+  gap: 8px;
+  /* Jarak antara tulisan Sain dan logo */
   text-decoration: none;
+  position: relative;
+  z-index: 1001;
 }
 
 .logo-text {
@@ -67,7 +83,8 @@
 }
 
 .logo:hover .logo-icon {
-  transform: translateY(-2px) rotate(5deg); /* Efek dikit pas di-hover */
+  transform: translateY(-2px) rotate(5deg);
+  /* Efek dikit pas di-hover */
 }
 
 /* ========================================
@@ -100,11 +117,9 @@
   width: 0;
   height: 2px;
   border-radius: 20px;
-  background: linear-gradient(
-    90deg,
-    var(--purple-dark, #6d28d9),
-    var(--purple-light, #a78bfa)
-  );
+  background: linear-gradient(90deg,
+      var(--purple-dark, #6d28d9),
+      var(--purple-light, #a78bfa));
   transform: translateX(-50%);
   box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
   transition: width 0.3s ease;

@@ -41,8 +41,6 @@ function Portofolio() {
       tags: ["React", "CSS3", "JavaScript"],
       github: "https://github.com/Husain-Faqih/landing-page",
       demo: "https://tangerine-salamander-62e20f.netlify.app/",
-      totalTech: 3,
-      totalFeatures: 3,
       keyFeatures: [
         "Responsive layout untuk tampilan desktop dan mobile",
         "Komponen terstruktur dan mudah dikembangkan",
@@ -60,8 +58,6 @@ function Portofolio() {
       tags: ["React", "CSS3", "LocalStorage"],
       github: "https://github.com/Husain-Faqih/todo-list-react",
       demo: "https://quiet-praline-4342c0.netlify.app/",
-      totalTech: 3,
-      totalFeatures: 4,
       keyFeatures: [
         "Tambah, ubah, dan hapus tugas harian",
         "Penyimpanan otomatis dengan LocalStorage browser",
@@ -78,8 +74,6 @@ function Portofolio() {
       tags: ["HTML5", "CSS3", "JavaScript"],
       github: "https://github.com/Husain-Faqih/birthday",
       demo: "https://buka-aja-97.netlify.app/",
-      totalTech: 3,
-      totalFeatures: 2,
       keyFeatures: [
         "Tampilan kartu ucapan interaktif",
         "AnimasiCSS dan fungsionalitas JavaScript sederhana",
@@ -95,8 +89,6 @@ function Portofolio() {
       tags: ["HTML5", "CSS3"],
       github: "https://github.com/Husain-Faqih/Display-login",
       demo: "https://eclectic-eclair-05dca3.netlify.app/",
-      totalTech: 2,
-      totalFeatures: 2,
       keyFeatures: [
         "Form input login responsif",
         "Validasi form dasar dan styling murni CSS",
@@ -107,10 +99,11 @@ function Portofolio() {
   const achievementsData = [
     {
       id: 1,
-      title: "Juara 2 Karate",
-      year: "2023",
-      issuer: "Kejuaraan Olahraga",
-      description: "Juara 2 dalam bidang olahraga karate.",
+      title: "None",
+      year: "None",
+      issuer: "None",
+      description:
+        "No achievements yet, but I'm actively working on projects and learning new technologies to enhance my skills.",
     },
   ];
 
@@ -161,18 +154,17 @@ function Portofolio() {
                 <div className="detail-stats">
                   <div className="stat-card">
                     <span className="stat-num">
-                      {selectedProject.totalTech || selectedProject.tags.length}
+                      {selectedProject.tags.length}
                     </span>
                     <span className="stat-label">Total Teknologi</span>
                   </div>
                   <div className="stat-card">
                     <span className="stat-num">
-                      {selectedProject.totalFeatures || 3}
+                      {selectedProject.keyFeatures.length}
                     </span>
                     <span className="stat-label">Fitur Utama</span>
                   </div>
                 </div>
-
                 <div className="detail-actions">
                   <a
                     href={selectedProject.demo}
